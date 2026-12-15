@@ -6,6 +6,8 @@ from rich.tree import Tree
 from riptide.hook.additional_volumes import HookHostPathArgument
 from riptide.hook.event import HookEvent
 from riptide.hook.manager import ApplicableEventConfiguration, HookArgument
+from setproctitle import setproctitle
+
 from riptide_cli.command.constants import (
     CMD_HOOK_CONFIGURE,
     CMD_HOOK_LIST,
@@ -14,7 +16,6 @@ from riptide_cli.command.constants import (
 from riptide_cli.helpers import RiptideCliError, cli_section, warn
 from riptide_cli.hook import trigger_and_handle_hook
 from riptide_cli.loader import RiptideCliCtx, load_riptide_core
-from setproctitle import setproctitle
 
 
 def load(main):
@@ -37,7 +38,7 @@ def load(main):
         help="Also list events that currently have no hooks defined.",
     )
     @click.pass_context
-    def configuration(ctx, all: bool, default: bool):
+    def configuration(ctx, all: bool, default: bool):  # noqa: A002
         """List currently registered hooks and their current configuration."""
         ctx = cast(RiptideCliCtx, ctx)
         load_riptide_core(ctx, skip_project_load=default)
@@ -78,7 +79,8 @@ def load(main):
         "--wait-time",
         required=False,
         type=int,
-        help="Configure the wait time. Riptide will wait for this amount of time before running hooks and allows you to interrupt. Set to 0 to disable.",
+        help="Configure the wait time. Riptide will wait for this amount of time before running hooks and allows you "
+        "to interrupt. Set to 0 to disable.",
     )
     @click.argument("event_name", required=False)
     @click.pass_context
@@ -135,7 +137,7 @@ def load(main):
                 event = next(event for event in events if event["event"] == c_event)
                 add_hook_status(tree, event, not default, defaults)
             except StopIteration:
-                raise RiptideCliError("No such event is defined for this project", ctx)
+                raise RiptideCliError("No such event is defined for this project", ctx) from None
         else:
             tree = Tree("Default configured:")
             add_hook_status(tree, defaults, not default, None)
@@ -153,7 +155,8 @@ def load(main):
         "-m",
         required=False,
         is_flag=True,
-        help="If set, any passed argument that looks like an absolute or relative path is mounted into command containers.",
+        help="If set, any passed argument that looks like an absolute or relative path is mounted into command "
+        "containers.",
     )
     @click.argument("event", required=True)
     @click.argument("arguments", required=False, nargs=-1, type=click.UNPROCESSED)

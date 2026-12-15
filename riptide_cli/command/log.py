@@ -13,6 +13,7 @@ from rich.style import Style
 from rich.text import Text
 from riptide.config.document.service import Service
 from riptide.config.service.logging import get_logging_path_for
+
 from riptide_cli.command.project import cmd_constraint_project_set_up
 from riptide_cli.helpers import cli_section
 from riptide_cli.loader import RiptideCliCtx, load_riptide_core
@@ -33,7 +34,8 @@ def load(main):
         "--logs",
         "-l",
         required=False,
-        help="Limit the log output to one or more log files (stdout, stderr, or any user defined logfile key; comma-seperated).",
+        help="Limit the log output to one or more log files (stdout, stderr, or any user defined logfile key; "
+        "comma-seperated).",
     )
     @click.option("--follow", "-f", required=False, is_flag=True, help="Follow log output")
     @click.option(

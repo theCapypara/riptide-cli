@@ -10,6 +10,7 @@ from rich.tree import Tree
 from riptide.engine.results import ResultError, StartStopResultStep
 from riptide.engine.status import StatusResult, status_for
 from riptide.hook.event import HookEvent
+
 from riptide_cli.helpers import RiptideCliError, get_is_verbose
 from riptide_cli.hook import trigger_and_handle_hook
 from riptide_cli.loader import RiptideCliCtx
@@ -236,7 +237,8 @@ def _status_project_render_group(ctx, limit_services=None, status_items: dict[st
                     t_add_ports = t_service.add(":water_wave: Additional Ports:")
                     for port_data in status.additional_ports:
                         t_add_ports.add(
-                            f"Port {escape(port_data.title)} ([underline]{port_data.container}[/]) reachable on localhost:[underline]{port_data.host}[/]"
+                            f"Port {escape(port_data.title)} ([underline]{port_data.container}[/]) reachable on "
+                            f"localhost:[underline]{port_data.host}[/]"
                         )
 
         yield tree

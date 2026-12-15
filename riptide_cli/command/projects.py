@@ -1,6 +1,7 @@
 import click
 from rich.tree import Tree
 from riptide.config.loader import load_projects, remove_project
+
 from riptide_cli.command.constants import CMD_PROJECT_LIST, CMD_PROJECT_REMOVE
 from riptide_cli.helpers import RiptideCliError, cli_section
 
@@ -11,7 +12,7 @@ def load(main):
     @cli_section("Project")
     @main.command(CMD_PROJECT_LIST)
     @click.pass_context
-    def list(ctx):
+    def list(ctx):  # noqa: A001
         """
         Lists projects.
         This includes all projects that were ever loaded with Riptide.

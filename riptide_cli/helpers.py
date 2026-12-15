@@ -126,7 +126,7 @@ def async_command(interrupt_handler=lambda _, __: True):
     return decorator
 
 
-def interrupt_handler(ctx, ex: KeyboardInterrupt | SystemExit):
+def interrupt_handler(ctx, ex: KeyboardInterrupt | SystemExit):  # noqa: ARG001
     """Handle interrupts raised while running asynchronous AsyncIO code, fun stuff!"""
     # In case there are any open progress bars, close them:
     if hasattr(ctx, "live_display"):
@@ -136,7 +136,8 @@ def interrupt_handler(ctx, ex: KeyboardInterrupt | SystemExit):
 
         display_errors(ctx.start_stop_errors, ctx)
     ctx.console.print(
-        "[white on red]Riptide process was interrupted. Services might be in an invalid state. You may want to run riptide stop."
+        "[white on red]Riptide process was interrupted. Services might be in an invalid state. You may want to run "
+        "riptide stop."
     )
     ctx.console.print("Finishing up... Stand by!")
     # Poison all ResultQueues to halt all start/stop threads after the next step.

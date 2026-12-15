@@ -12,6 +12,7 @@ from riptide.db.driver import db_driver_for_service
 from riptide.db.environments import DbEnvironments
 from riptide.hook.additional_volumes import HookHostPathArgument
 from riptide.hook.event import HookEvent
+
 from riptide_cli.command.constants import (
     CMD_DB_COPY,
     CMD_DB_DROP,
@@ -144,9 +145,9 @@ def load(main):
                 )
             )
         except FileExistsError:
-            raise RiptideCliError("Environment with this name already exists.", ctx)
+            raise RiptideCliError("Environment with this name already exists.", ctx) from None
         except NameError:
-            raise RiptideCliError("Invalid name for new environment, do not use special characters", ctx)
+            raise RiptideCliError("Invalid name for new environment, do not use special characters", ctx) from None
         except Exception as ex:
             raise RiptideCliError("Error creating environment", ctx) from ex
 
@@ -178,9 +179,9 @@ def load(main):
                 dbenv.drop(name)
                 panel.renderable = f"Database environment '{name}' deleted."
         except FileNotFoundError:
-            raise RiptideCliError("Environment with this name does not exist.", ctx)
+            raise RiptideCliError("Environment with this name does not exist.", ctx) from None
         except OSError:
-            raise RiptideCliError("Can not delete the environment that is currently active.", ctx)
+            raise RiptideCliError("Can not delete the environment that is currently active.", ctx) from None
         except Exception as ex:
             raise RiptideCliError("Error deleting environment", ctx) from ex
 
@@ -213,11 +214,11 @@ def load(main):
                 dbenv.new(name_new, copy_from=name_to_copy)
                 panel.renderable = f"New environment '{name_new}' created"
         except FileExistsError:
-            raise RiptideCliError("Environment with this name already exists.", ctx)
+            raise RiptideCliError("Environment with this name already exists.", ctx) from None
         except FileNotFoundError:
-            raise RiptideCliError("Environment to copy from not found.", ctx)
+            raise RiptideCliError("Environment to copy from not found.", ctx) from None
         except NameError:
-            raise RiptideCliError("Invalid name for new environment, do not use special characters", ctx)
+            raise RiptideCliError("Invalid name for new environment, do not use special characters", ctx) from None
         except Exception as ex:
             raise RiptideCliError("Error creating environment", ctx) from ex
 
@@ -277,7 +278,7 @@ def load(main):
                 db_driver.export(engine, file)
                 panel.renderable = f"Database environment '{env_name}' exported to '{file}'."
         except FileNotFoundError:
-            raise RiptideCliError("Environment does not exist. Create it first with db-create", ctx)
+            raise RiptideCliError("Environment does not exist. Create it first with db-create", ctx) from None
         except Exception as ex:
             raise RiptideCliError("Error exporting environment", ctx) from ex
 
@@ -309,7 +310,7 @@ async def switch_impl(ctx, name):
             )
         )
     except FileNotFoundError:
-        raise RiptideCliError("Environment does not exist. Create it with db-new or db-copy.", ctx)
+        raise RiptideCliError("Environment does not exist. Create it with db-new or db-copy.", ctx) from None
     except Exception as ex:
         raise RiptideCliError("Error switching environments", ctx) from ex
 
@@ -357,7 +358,7 @@ async def importt_impl(ctx, file):
             panel.renderable = f"Database environment '{env_name}' imported."
 
     except FileNotFoundError:
-        raise RiptideCliError("Environment does not exist. Create it first with db:create", ctx)
+        raise RiptideCliError("Environment does not exist. Create it first with db:create", ctx) from None
     except Exception as ex:
         raise RiptideCliError("Error importing database environment", ctx) from ex
 
