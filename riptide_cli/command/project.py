@@ -8,6 +8,8 @@ from rich.tree import Tree
 from riptide.config.command import in_service
 from riptide.config.document.command import KEY_IDENTIFIER_IN_SERVICE_COMMAND
 from riptide.engine.abstract import AbstractEngine, ExecError
+from setproctitle import setproctitle
+
 from riptide_cli.command.constants import (
     CMD_CMD,
     CMD_EXEC,
@@ -34,7 +36,6 @@ from riptide_cli.loader import (
     load_riptide_core,
 )
 from riptide_cli.setup_assistant import setup_assistant
-from setproctitle import setproctitle
 
 
 def cmd_constraint_project_set_up(ctx: RiptideCliCtx):
@@ -42,7 +43,8 @@ def cmd_constraint_project_set_up(ctx: RiptideCliCtx):
     if not ctx.project_is_set_up:
         ctx.console.print(
             Panel(
-                "Thanks for using Riptide! You seem to be working with a new project.\nPlease run the [bold]setup[/bold] command first.",
+                "Thanks for using Riptide! You seem to be working with a new project.\nPlease run the "
+                "[bold]setup[/bold] command first.",
                 border_style="yellow",
                 title="New Project",
                 title_align="left",
@@ -80,7 +82,7 @@ def load(main):
         help="Command group to use for started services.",
     )
     @async_command(interrupt_handler=interrupt_handler)
-    async def start(ctx, default, all, services, cmd):
+    async def start(ctx, default, all, services, cmd):  # noqa: A002
         """
         Starts services.
 
@@ -134,7 +136,7 @@ def load(main):
     @click.argument("interactive_service", required=True)
     @click.argument("arguments", required=False, nargs=-1, type=click.UNPROCESSED)
     @async_command(interrupt_handler=interrupt_handler)
-    async def start_fg(ctx, default, all, services, interactive_service, arguments, cmd):
+    async def start_fg(ctx, default, all, services, interactive_service, arguments, cmd):  # noqa: A002
         """
         Runs a service in foreground.
 
@@ -210,7 +212,7 @@ def load(main):
     @click.option("--all", "-a", required=False, is_flag=True, help="Stop all services.")
     @click.option("--services", "-s", required=False, help="Names of services to stop, comma-separated.")
     @async_command(interrupt_handler=interrupt_handler)
-    async def stop(ctx, default, all, services):
+    async def stop(ctx, default, all, services):  # noqa: A002
         """
         Stops services.
 
@@ -255,7 +257,7 @@ def load(main):
         help="Command group to use for started services.",
     )
     @async_command(interrupt_handler=interrupt_handler)
-    async def restart(ctx, default, all, services, cmd):
+    async def restart(ctx, default, all, services, cmd):  # noqa: A002
         """
         Stops and then starts services.
 
@@ -392,7 +394,8 @@ def load(main):
         The shell is run interactively (Stdout/Stderr/Stdin are attached).
         If you are currently in a subdirectory of 'src' (see project configuration), then the shell
         will be executed inside of this directory. Otherwise the shell will be executed in the root
-        of the 'src' directory. Shell is executed as the current user + group (may be named differently inside the container).
+        of the 'src' directory. Shell is executed as the current user + group (may be named differently inside the
+        container).
 
         If --command is given, a command will be executed in the shell. Riptide will not return the exit code of the
         command. Please consider using Command objects instead (riptide cmd). A warning will be printed to stderr first,
@@ -420,7 +423,7 @@ def load(main):
                         """Using exec --command is not recommended. Please consider creating a Command object instead.
 
 Please see the documentation for more information. 
-To suppress this warning, set the environment variable RIPTIDE_DONT_SHOW_EXEC_WARNING.""",
+To suppress this warning, set the environment variable RIPTIDE_DONT_SHOW_EXEC_WARNING.""",  # noqa: W291
                         boxed=True,
                     )
 

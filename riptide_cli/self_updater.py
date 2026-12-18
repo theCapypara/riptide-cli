@@ -14,7 +14,8 @@ def update():
     call(f"{sys.executable} -m pip install --upgrade " + " ".join(packages), shell=True)
     print()
     print(
-        "Update done! Be sure to restart the proxy server (see documentation) and to update the repositories and images by running riptide update!"
+        "Update done! Be sure to restart the proxy server (see documentation) and to update the repositories and "
+        "images by running riptide update!"
     )
 
 

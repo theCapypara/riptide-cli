@@ -47,7 +47,7 @@ class ClickMainGroup(HelpColorsGroup):
 
             sections: dict[str, list[tuple[str, str]]] = {}
             for subcommand, cmd in commands:
-                help = cmd.get_short_help_str(limit)
+                help = cmd.get_short_help_str(limit)  # noqa: A001
                 if not hasattr(cmd, "riptide_section"):
                     cmd.riptide_section = "General"  # type: ignore
                 if cmd.riptide_section not in sections:  # type: ignore

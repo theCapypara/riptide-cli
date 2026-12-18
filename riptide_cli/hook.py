@@ -26,7 +26,7 @@ class RiptideCliHookDisplay(HookCliDisplay):
         self.prefix = None
         self.console = console
 
-    def will_run_hook(self, event_key: str, time: int):
+    def will_run_hook(self, event_key: str, time: int):  # noqa: ARG002
         prefix = f"[cyan]{self.prefix}[/]: " if self.prefix else ""
         self.console.print(
             f"{prefix}Will run hooks in [bold]{time}[/] seconds. Hit [bold]CTRL-C[/] to skip running hooks", end=""
@@ -51,7 +51,7 @@ class RiptideCliHookDisplay(HookCliDisplay):
         prefix = f"{self.prefix}: " if self.prefix else ""
         rule(self.console, f"{prefix}Running [yellow]{event_key}[/] Hook: [cyan]{name}[/]...", style="cyan")
 
-    def hook_execution_end(self, event_key: str, name: str, success: bool | Literal["warn"]):
+    def hook_execution_end(self, event_key: str, name: str, success: bool | Literal["warn"]):  # noqa: ARG002
         if success == "warn":
             self.console.print()  # Safety newline, since the command may not have output one
             rule(self.console, "Hook failed. Continuing...", style="yellow")
